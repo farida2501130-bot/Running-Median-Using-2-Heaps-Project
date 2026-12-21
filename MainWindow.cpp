@@ -1,4 +1,4 @@
-#include "MainWindow.h"
+﻿#include "MainWindow.h"
 
 #include <QLabel>
 #include <QLineEdit>
@@ -84,19 +84,22 @@ void MainWindow::log(const QString& text) {
     output->appendPlainText(text);
 }
 
-void MainWindow::insertNumber() {
-    bool ok = false;
-    int number = input->text().trimmed().toInt(&ok);
+void MainWindow::insertNumber() { 
+    bool ok = false;//بنعمل Boolean Variable علشان نعرف إذا تحويل النص إلى رقم نجح
+    int number = input->text().trimmed().toInt(&ok);//text - تجيب النص المكتوب.
+   // -trimmed() : تشيل المسافات الزائدة.
+       // - toInt() : تحوّل النص إلى Integer.
+       // - &ok : تعرفنا إذا التحويل نجح.
 
     if (!ok) {
         log("Invalid input. Please enter a whole number (e.g. 25 or -8).");
         input->setFocus();
         return;
     }
-
-    finder.addNumber(number);
+    //لو الرقم صحيح
+    finder.addNumber(number);//هنا بنبعت الرقم للـ RunningMedianFinder
     log("Inserted " + QString::number(number) +
-        ". Current median = " + medianToText(finder.getMedian()));
+        ". Current median = " + medianToText(finder.getMedian()));//بنطلب حساب الـ Median الجديد
 
     input->clear();
     input->setFocus();
@@ -139,10 +142,11 @@ void MainWindow::showMinHeap() {
 }
 
 void MainWindow::showSorted() {
-    if (finder.isEmpty())
-        log("No numbers inserted yet.");
+    if (finder.isEmpty())  
+        //بتتأكد إذا البرنامج فاضي
+        log("No numbers inserted yet."); 
     else
-        log("Sorted numbers: " + vectorToText(finder.getAllSorted()));
+        log("Sorted numbers: " + vectorToText(finder.getAllSorted()));//بتجيب كل الأرقام مرتبة من الأصغر للأكبر
 }
 
 void MainWindow::showCount() {
